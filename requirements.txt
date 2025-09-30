@@ -1,0 +1,5 @@
+# Зависимости для Telegram бота с DeepSeek AI
+aiogram==3.4.1
+openai==1.3.0
+httpx==0.23.0
+aiohttp==3.9.1

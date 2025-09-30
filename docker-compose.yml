@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build: .
+    container_name: telegram-bot
+    restart: unless-stopped
+    environment:
+      # Переменные окружения будут загружены из .env файла
+      - BOT_TOKEN=${BOT_TOKEN}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - CHANNEL_ID=${CHANNEL_ID}
+      - ADMIN_USER_IDS=${ADMIN_USER_IDS}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - RATE_LIMIT=${RATE_LIMIT:-10}
+    env_file:
+      - .env
+    volumes:
+      # Монтируем логи (опционально)
+      - ./logs:/app/logs
+    # Health check для мониторинга
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('https://api.telegram.org/bot${BOT_TOKEN}/getMe')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
